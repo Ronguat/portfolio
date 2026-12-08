@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Ross: Portfolio</title>
+<meta name="description" content="Game director building games with teams of AI agents. Jav World, Cutting Room, Mobius.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f4ef; --surface: #ffffff; --ink: #17171a; --muted: #5d5d66; --line: #e2ded4;
+  --accent: #c2410c; --accent-ink: #ffffff; --chip: #efebe2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121214; --surface: #1b1b1f; --ink: #ecebe8; --muted: #a3a3ad; --line: #2c2c33;
+    --accent: #fb923c; --accent-ink: #1a0d05; --chip: #26262c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121214; --surface: #1b1b1f; --ink: #ecebe8; --muted: #a3a3ad; --line: #2c2c33;
+  --accent: #fb923c; --accent-ink: #1a0d05; --chip: #26262c;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 { font: 600 clamp(36px, 6vw, 56px)/1.05 "Source Serif 4", Georgia, serif; margin: 0 0 16px; letter-spacing: -.01em; }
+.lede { font-size: clamp(18px, 2.3vw, 21px); line-height: 1.5; max-width: 720px; margin: 0 0 20px; }
+.lede strong { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); }
+section { padding: 56px 0 8px; }
+h2 { font: 600 28px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
+.section-sub { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; min-width: 0; }
+.card h3 { font-size: 20px; margin: 0 0 2px; font-weight: 700; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.card p { margin: 0 0 12px; }
+.card ul { margin: 0 0 14px; padding-left: 18px; }
+.card li { margin-bottom: 4px; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 9px; font-size: 15px; }
+.btn:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: auto; padding-top: 6px; font-size: 15px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.embed { width: 100%; border: 0; border-radius: 8px; margin: 4px 0 14px; display: block; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.stat b { display: block; font: 600 30px/1.1 "Source Serif 4", Georgia, serif; }
+.stat span { font-size: 14px; color: var(--muted); }
+.video { display: block; text-decoration: none; }
+.thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--chip); margin-bottom: 10px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb::after { content: "\25B6"; position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; display: grid; place-items: center; font-size: 20px; padding-left: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.chip { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 14px; text-decoration: none; }
+blockquote { margin: 0; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; }
+blockquote p { font: italic 400 19px/1.45 "Source Serif 4", Georgia, serif; margin: 0 0 10px; }
+blockquote footer { font-size: 14px; color: var(--muted); }
+.quotes { display: grid; gap: 16px; }
+footer.site { padding: 48px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 56px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio · December 2026</p>
+    <h1>River Ross</h1>
+    <p class="lede">Game director who builds games with teams of AI agents. <strong>Four and a half years</strong> directing the design of Mobius, <strong>two years</strong> on Grok Voice at xAI, and since August 2026, games like <strong>Cutting Room</strong>, made in four days for Epic's AI MegaJam.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/river-ross-326336252/">LinkedIn</a>
+      <a href="https://ronguat.itch.io/cutting-room">itch.io</a>
+      <a href="#play">Play</a>
+      <a href="#mobius">Mobius</a>
+      <a href="#agents">Agents</a>
+      <a href="#decisions">Decisions</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="play">
+    <h2>Play these first</h2>
+    <p class="section-sub">Two short games with different jobs. Jav World shows polish and feel in two minutes. Cutting Room shows what a small team and a lot of agents can finish in four days.</p>
+    <div class="grid2">
+      <article class="card">
+        <h3>Jav World</h3>
+        <p class="meta">Sep 2026 · Unreal Engine 5.8 · Windows · two minutes, solo or with a friend</p>
+        <p>A networked javelin range. The first playable took about 67 minutes to build; four rounds of playtests shaped the rest.</p>
+        <ul>
+          <li>The camera follows through on release instead of snapping back.</li>
+          <li>Hitboxes are unforgiving; the controls never are.</li>
+          <li>Bullseye tones climb a C major scale as you score.</li>
+        </ul>
+        <div class="btnrow">
+          <a class="btn" href="https://github.com/Ronguat/jav-world-builds/releases/download/build-4/JavWorld-Win64.zip">Download for Windows</a>
+          <span class="meta" style="margin:0">345 MB zip</span>
+        </div>
+        <p class="note">Unzip and run JavWorld.exe. The build isn't code-signed, so Windows may ask you to confirm: choose More info, then Run anyway.</p>
+      </article>
+      <article class="card">
+        <h3>Cutting Room</h3>
+        <p class="meta">Nov 2026 · Epic AI MegaJam · team owner, writing, sound effects, production</p>
+        <p>A first-person sword game that starts polished and falls apart into greybox and wireframe as you cut deeper. Five people, 172 agent sessions, 3,600+ commits, four days.</p>
+        <iframe class="embed" height="167" src="https://itch.io/embed/5375788?dark=true" title="Cutting Room on itch.io" loading="lazy"><a href="https://ronguat.itch.io/cutting-room">Cutting Room by Ronguat</a></iframe>
+        <div class="btnrow">
+          <a href="https://ronguat.itch.io/cutting-room/devlog/1781860/how-we-made-cutting-room-a-megajam-devlog">Read the devlog</a>
+          <a href="https://ronguat.github.io/megajam-relay-replay/">Watch the agent relay replay</a>
+        </div>
+        <p class="note">Play the first two floors, about five minutes. The devlog covers the last-morning rework below.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="mobius">
+    <h2>Mobius, 2020 to 2024</h2>
+    <p class="section-sub">A free-to-play 5v5 first-person melee game. As co-founder, CEO and game director of Ascend Games, I directed its design from the first prototype to a public Steam playtest: combat, modes, monetization, hub world and creator tools. It was shelved during the 2024 funding drought.</p>
+    <div class="stats">
+      <div class="stat"><b>5,309</b><span>players in the public Steam playtest</span></div>
+      <div class="stat"><b>484</b><span>peak players at once (<a href="https://steamdb.info/app/2609050/charts/">SteamDB</a>)</span></div>
+      <div class="stat"><b>$500K</b><span>raised in angel investment</span></div>
+      <div class="stat"><b>1,000</b><span>Discord members in a week, from one unpromoted stream</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <a class="video" href="https://youtu.be/-5lS8n2W-Bk"><div class="thumb"><img src="https://i.ytimg.com/vi/-5lS8n2W-Bk/hqdefault.jpg" alt="Mobius investor pitch" loading="lazy"></div></a>
+        <h3>Investor pitch</h3>
+        <p class="meta">17 min · my voice</p>
+        <div class="chips">
+          <a class="chip" href="https://youtu.be/-5lS8n2W-Bk?t=43">Market</a>
+          <a class="chip" href="https://youtu.be/-5lS8n2W-Bk?t=165">Monetization</a>
+          <a class="chip" href="https://youtu.be/-5lS8n2W-Bk?t=455">Retention</a>
+          <a class="chip" href="https://youtu.be/-5lS8n2W-Bk?t=768">Team</a>
+          <a class="chip" href="https://youtu.be/-5lS8n2W-Bk?t=932">Traction</a>
+        </div>
+      </div>
+      <div class="card">
+        <a class="video" href="https://youtu.be/Tsk5HmyoXx8"><div class="thumb"><img src="https://i.ytimg.com/vi/Tsk5HmyoXx8/hqdefault.jpg" alt="Mobius combat fundamentals" loading="lazy"></div></a>
+        <h3>Combat fundamentals</h3>
+        <p class="meta">4.5 min · alpha playtest onboarding, written and voiced by me</p>
+        <p>Real-time attacks, parries and deflects, feints and morphs, accel and drag, and why each exists.</p>
+      </div>
+      <div class="card">
+        <a class="video" href="https://youtu.be/RqLYMRmY6bY"><div class="thumb"><img src="https://i.ytimg.com/vi/RqLYMRmY6bY/hqdefault.jpg" alt="Mobius trailer concept" loading="lazy"></div></a>
+        <h3>Trailer concept</h3>
+        <p class="meta">1 min</p>
+        <p>The game's visual tone: surreal rather than historical.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>How I work with agents</h2>
+    <p class="section-sub">Agents write most of the code now. The work that's left is deciding, reviewing, and keeping a dozen sessions from stepping on each other. These are the tools and habits I built for that.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>FPMCore</h3>
+        <p class="meta">Sep to Nov 2026 · Unreal Engine 5.8</p>
+        <p>Mobius's combat core rebuilt by agent teams: 1,074 commits, 759 dated decision records, 17 playtest builds. A builder-and-refuter subagent setup, about 40 Unreal Python tools, and an editor plugin that decides which agent holds the editor. Teammates have started two games from it.</p>
+      </div>
+      <div class="card">
+        <h3>Agent Relay</h3>
+        <p class="meta">Nov 2026 · Cloudflare Worker, MCP</p>
+        <p>Built the week before the MegaJam so agents on different machines, from different vendors, could message each other, claim files, hand off work orders and review pushes. 172 agent sessions used it in four days.</p>
+      </div>
+      <div class="card">
+        <h3>Ascend Code</h3>
+        <p class="meta">Nov 2026 to now · TypeScript</p>
+        <p>The team's workspace for running agents from several vendors, built on T3 Code. I added Unreal build and Live Coding actions, hooks that work across vendors, and shared resource claims. 21 releases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <h2>Decisions, in my own words</h2>
+    <p class="section-sub">Agents make changes cheap. Choosing which changes to make is the job. A few calls, quoted from project records.</p>
+    <div class="quotes">
+      <blockquote>
+        <p>"Several of our friends playtest the game this morning and have really negative experiences with all of floor 3." The rework "tightens the pacing and doubles down on the narrative beats by reducing exposition and telling the story through gameplay instead of dialogue."</p>
+        <footer>Cutting Room, the last morning of the jam. The tower went from three floors to two and the boss was replaced.</footer>
+      </blockquote>
+      <blockquote>
+        <p>"Tiebreaker: unforgiving hitboxes, not unforgiving feel."</p>
+        <footer>Jav World, design principles</footer>
+      </blockquote>
+      <blockquote>
+        <p>"The real upper limit here is that a game that disallows your inputs often feels really bad to play."</p>
+        <footer>FPMCore, ruling on the Redux combat system, which dropped stamina in favor of a held block</footer>
+      </blockquote>
+      <blockquote>
+        <p>"Anything behind a switch for any reason is actively impeding progress and misleading us."</p>
+        <footer>Cutting Room, ruling on hidden feature switches mid-jam</footer>
+      </blockquote>
+      <blockquote>
+        <p>"Subtraction is many orders of magnitude more trivial than addition or creation."</p>
+        <footer>FPMCore, on keeping all of Mobius's systems in the shared core so the games built on it can cut what they don't need</footer>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Credit where it's due: Mobius's engineering was led by my co-founder Wheeze, and Bout and Fathom, built on FPMCore, are led by teammates. Cutting Room was made by Ascend Games: Mike Desrosiers, Owen Page, River Ross, Ryan Keaney and Ryan Vreeland.</p>
+  </div>
+</footer>
+</body>
+</html>
